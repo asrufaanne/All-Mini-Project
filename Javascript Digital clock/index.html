@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Digital Clock</title>
+    <style>
+        body{
+            background-color: antiquewhite;
+        }
+        .Mywatch{
+            top: 35%;
+            left: 34%;
+            position: fixed;
+            background-color: aqua;
+            padding: 50px;
+            border-radius: 5px;
+            box-shadow: rosybrown 0px 10px 50px;
+        }
+        span{
+            font-size: 50px;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="Mywatch">
+        <span class="H"></span>
+        <span class="M"></span><br>
+        <span class="date"></span>
+
+    </div>
+
+<script>
+    function mytime(){
+        var myDate=new Date()
+        var hr,min=(myDate.getMinutes()<10)? "0"+ myDate.getMinutes():myDate.getMinutes(),
+        sec=(myDate.getSeconds()<10) ?"0"+myDate.getSeconds():myDate.getSeconds(),
+        M=(myDate.getHours()>=12)? "PM":"AM";
+
+        if(myDate.getHours()==0){
+            hr=12;
+        }
+        else if(myDate.getHours()>12){
+            hr=myDate.getHours()-12;
+        }
+        else{
+           hr= myDate.getHours();
+        }
+
+        var currenttime=hr +":" + min +":" +sec+ ":" + M;
+        document.getElementsByClassName("H")[0].innerHTML=currenttime;
+        document.getElementsByClassName("M")[0].M;
+
+        var myDay=["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"]
+        var myMonth=["January","February","March","April","May","Jun","July","August","September","October","Novemver","December"];
+
+        var day=myDate.getDate()
+       var currentdate=myDay[myDate.getDay()] + ","+ myMonth[myDate.getMonth()]+day;
+
+       document.getElementsByClassName("date")[0].innerHTML=currentdate;
+    }
+
+    mytime();
+
+    setInterval(function(){
+        mytime();
+    },1000);
+    
+</script>
+
+</body>
+</html>
